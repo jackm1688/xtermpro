@@ -1,5 +1,63 @@
 # XTermPro 更新日志
 
+## 2026-12-19 · 3.2.44
+
+更新周期 / Period：2026-12-18 — 2026-12-19
+
+### 新增功能 / New Features
+
+- **桌面原位截图编辑**：框选后可直接在选区旁标注、识别文字、保存或复制，新增支持撤销的马赛克工具。
+  **In-place screenshot editing**: Annotate, recognize text, save, or copy directly beside the selected region, with a new undoable mosaic tool.
+
+- **Go 与 Python 项目工具**：支持受信任本地项目的代码补全、定义跳转和诊断提示，所需运行组件可通过插件管理器安装。
+  **Go and Python project tools**: Code completion, go-to-definition, and diagnostics for trusted local projects, with language runtimes available through Plugin Manager.
+
+- **HCL 大纲与 Terraform 校验**：支持浏览未保存内容中的 HCL 块结构，并校验受信任的本地 Terraform 项目，检查结果可跳转至对应文件。
+  **HCL outline and Terraform validation**: Navigate HCL blocks in unsaved documents and validate trusted local Terraform projects, with diagnostics linked to source files.
+
+- **Shell 检查与格式化**：笔记空间新增 ShellCheck 检查与问题定位、shfmt 格式化预览，插件支持 Windows x64、macOS ARM64/x64 和 Linux ARM64/x64。
+  **Shell analysis and formatting**: Note Space adds ShellCheck diagnostics with source navigation and shfmt formatting previews, with plugins for Windows x64, macOS ARM64/x64, and Linux ARM64/x64.
+
+- **更多平台的笔记代码工具**：macOS 和 Linux 的 ARM64、x64 版本新增 Bash、YAML 和 Terraform 运行组件。
+  **Note code tools on more platforms**: Bash, YAML, and Terraform runtime plugins are now available for macOS and Linux on ARM64 and x64.
+
+- **Markdown 代码复制**：代码块新增独立复制按钮，方便直接复用命令和代码。
+  **Markdown code copying**: Code blocks now include a dedicated copy button for commands and source code.
+
+### 体验优化 / Improvements
+
+- **截图操作更便捷**：标注工具直接展示在选区工具栏，选区边框跟随当前主题；macOS 工作台最小化时也可使用截图快捷键，无需恢复主窗口。
+  **Easier screenshot workflows**: Annotation tools are directly accessible from the selection toolbar, selection outlines follow the active theme, and screenshot shortcuts work while the macOS workbench is minimized.
+
+- **Markdown 阅读更舒适**：优化正文、标题、表格及代码块样式，改善长文滚动和图表加载时的阅读位置保持。
+  **Better Markdown readability**: Refined body text, headings, tables, and code blocks, with more stable reading positions during long-document scrolling and diagram loading.
+
+- **Mermaid 按需安装**：通过插件管理器下载和管理图表渲染组件，保留已安装插件。
+  **On-demand Mermaid installation**: Download and manage diagram rendering through Plugin Manager while retaining installed plugins.
+
+- **会话滚动更顺畅**：改善高频滚动输入下会话侧栏的响应。
+  **Smoother session scrolling**: Improved sidebar responsiveness during rapid scrolling.
+
+- **AWS SSM 状态展示（开发预览）**：底栏显示当前选中 SSM 窗格的连接状态，切换窗格时同步更新。
+  **AWS SSM status display (Developer Preview)**: The status bar reflects the connection state of the selected SSM pane and updates when switching panes.
+
+### 问题修复 / Fixes
+
+- 修复 Windows 本地终端登录弹窗未正确关联工作台的问题。
+  Fixed Windows local-terminal sign-in dialogs not being properly associated with the workbench.
+
+- 修复 Markdown 预览在刷新、惯性滚动和图表加载时发生位置跳动的问题。
+  Fixed Markdown preview position jumps during refreshes, momentum scrolling, and diagram loading.
+
+- 修复 SSH 属性窗口布局变化后当前输入字段可能被遮挡的问题。
+  Fixed focused fields becoming obscured after layout changes in SSH properties.
+
+- 修复网络计算器主题适配及 Linux 列表选中状态可读性问题。
+  Fixed theme inconsistencies in the network calculator and improved selected-list readability on Linux.
+
+- 修复已打开的 Kubernetes 端口转发界面未及时跟随主题切换的问题。
+  Fixed open Kubernetes port-forwarding views not updating promptly after a theme change.
+
 ## 2026-12-18 · 3.2.42
 
 更新周期：2026 年 12 月 17 日—18 日
