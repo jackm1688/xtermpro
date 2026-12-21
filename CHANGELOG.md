@@ -1,5 +1,19 @@
 # XTermPro 更新日志
 
+## 2026-12-21 · 3.2.45
+
+更新周期 / Period：2026-12-20 — 2026-12-21
+
+### 体验优化 / Improvements
+
+- **脚本执行结果更完整**：SSH 脚本库输出不再受原有 5 秒和 64 KiB 截断限制，自动剔除命令回显与提示符，中断时保留已获取的结果。
+  **More complete script output**: SSH script-library results are no longer truncated by the previous 5-second and 64 KiB limits. Command echoes and prompts are removed, and partial results are retained if execution is interrupted.
+
+### 问题修复 / Fixes
+
+- **Windows 截图快捷键恢复**：修复工作台处于前台或最小化时截图快捷键失效的问题，兼容用户自定义快捷键。
+  **Windows screenshot hotkeys restored**: Fixed screenshot shortcuts failing while the workbench is in the foreground or minimized, with support for user-customized shortcuts.
+
 ## 2026-12-19 · 3.2.44
 
 更新周期 / Period：2026-12-18 — 2026-12-19
