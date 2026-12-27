@@ -1,5 +1,45 @@
 # XTermPro 更新日志
 
+## 2026-12-27 · 3.2.46
+
+更新周期 / Period：2026-12-20 — 2026-12-27
+
+### 新增功能 / New Features
+
+- **Azure Blob 存储**：新增独立连接与工作区，支持 SAS 和访问密钥认证、容器及目录浏览、文件与目录上传、拖放上传、下载、删除、断点恢复和传输历史。
+  **Azure Blob Storage**: A dedicated connection and workspace with SAS and access-key authentication, container and folder browsing, file and folder uploads, drag-and-drop uploads, downloads, deletion, resumable transfers, and transfer history.
+
+- **Azure 企业连接（开发预览）**：支持多账号登录、Azure 中国云虚拟机发现，以及通过 Bastion 连接 SSH、SFTP 和 RDP；提供目录切换及独立客户端配置。
+  **Azure enterprise connections (Developer Preview)**: Multi-account sign-in, Azure China VM discovery, and SSH, SFTP, and RDP connections through Bastion, with directory switching and per-directory client configuration.
+
+- **终端链接打开**：支持从本地、SSH 和 AWS SSM 终端右键菜单打开选中的 HTTP(S) 链接，方便完成设备登录等操作。
+  **Open links from terminals**: Open selected HTTP(S) links from local, SSH, and AWS SSM terminal context menus for workflows such as device sign-in.
+
+### 体验优化 / Improvements
+
+- **Azure 资源浏览**：展示虚拟机内网地址及电源状态，支持账号、系统筛选；连接标签与状态栏显示实际目标地址。
+  **Azure resource browsing**: View VM private addresses and power states, filter by account and operating system, and see the target address in connection tabs and the status bar.
+
+- **Azure Blob 操作优化**：统一连接表单、路径导航及传输队列布局，支持跨目录直接切换，以及多个客户端同时使用同一连接。
+  **Improved Azure Blob workflows**: Unified connection forms, path navigation, and transfer queues, with direct folder switching and concurrent use of a connection across multiple clients.
+
+- **脚本结果更完整**：SSH 脚本库输出取消原有 5 秒和 64 KiB 截断限制，剔除命令回显与提示符，中断时保留部分结果。
+  **More complete script results**: Removed the previous 5-second and 64 KiB output truncation limits for SSH scripts. Command echoes and prompts are removed, and partial results are retained after interruption.
+
+- **界面响应与可读性**：插件管理器可在组件检查完成前打开；提高工作区标签中文标题的可读性。
+  **Responsiveness and readability**: Plugin Manager opens while component checks run in the background, and Chinese workspace tab titles are easier to read.
+
+### 问题修复 / Fixes
+
+- 修复 Windows 工作台前台或最小化时截图快捷键失效的问题，保留自定义快捷键支持。
+  Fixed screenshot hotkeys failing while the Windows workbench is in the foreground or minimized, retaining custom shortcut support.
+
+- 修复 Azure Bastion SSH 连接中命令仅回显而未执行的问题，改善交互数据转发。
+  Fixed commands being echoed without executing in Azure Bastion SSH sessions and improved interactive data forwarding.
+
+- 修复 Azure Blob 空目录连接探测及目录切换后同级节点丢失的问题。
+  Fixed Azure Blob connection checks for empty folders and sibling folders disappearing after navigation.
+
 ## 2026-12-21 · 3.2.45
 
 更新周期 / Period：2026-12-20 — 2026-12-21
