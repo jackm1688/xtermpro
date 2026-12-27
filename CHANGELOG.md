@@ -1,5 +1,54 @@
 # XTermPro 更新日志
 
+## 2026-12-27 · 3.2.47
+
+更新周期 / Period：2026-12-20 — 2026-12-27
+
+### 新增功能 / New Features
+
+- **Azure Blob 存储**：新增独立工作区，支持 SAS 和访问密钥认证、目录浏览、上传下载、拖放上传、删除、断点恢复及传输历史。
+  **Azure Blob Storage**: A dedicated workspace with SAS and access-key authentication, folder browsing, uploads, downloads, drag-and-drop uploads, deletion, resumable transfers, and transfer history.
+
+- **Azure 企业连接（开发预览）**：支持多账号登录、Azure 中国云虚拟机发现，以及通过 Bastion 连接 SSH、SFTP 和 RDP。
+  **Azure enterprise connections (Developer Preview)**: Multi-account sign-in, Azure China VM discovery, and SSH, SFTP, and RDP connections through Bastion.
+
+- **终端链接打开**：支持从本地、SSH 和 AWS SSM 终端右键菜单打开选中的 HTTP(S) 链接。
+  **Open links from terminals**: Open selected HTTP(S) links from local, SSH, and AWS SSM terminal context menus.
+
+### 体验优化 / Improvements
+
+- **界面字号与布局优化**：统一桌面默认字号，保留已保存的偏好；改善大字号和小窗口下的表单、工具栏及资源页面布局，支持换行或滚动。
+  **Improved typography and layouts**: Unified desktop default font sizing while preserving saved preferences, with better wrapping and scrolling for forms, toolbars, and resource pages at larger font sizes and smaller window widths.
+
+- **Azure 资源浏览**：展示虚拟机内网地址及电源状态，支持账号和系统筛选；已打开的账号与虚拟机页面可随语言和外观设置更新。
+  **Azure resource browsing**: View VM private addresses and power states, filter by account and operating system, and update open account and VM views when language or appearance settings change.
+
+- **Azure Blob 操作优化**：统一连接表单、路径导航及传输队列，支持跨目录直接切换和多客户端同时使用同一连接。
+  **Improved Azure Blob workflows**: Unified connection forms, path navigation, and transfer queues, with direct folder switching and concurrent connection use across multiple clients.
+
+- **脚本结果更完整**：取消 SSH 脚本库原有的 5 秒和 64 KiB 输出截断限制，过滤回显与提示符，中断时保留部分结果。
+  **More complete script results**: Removed the previous 5-second and 64 KiB output truncation limits for SSH scripts, filtered echoes and prompts, and retained partial results after interruption.
+
+- **操作响应更快**：插件管理器在后台检查组件时即可打开，改善工作台菜单响应及中文标签标题的可读性。
+  **Faster interactions**: Plugin Manager opens while component checks run in the background, with improved workbench menu responsiveness and clearer Chinese tab titles.
+
+### 问题修复 / Fixes
+
+- 修复 Windows 工作台前台或最小化时截图快捷键失效的问题。
+  Fixed screenshot hotkeys failing while the Windows workbench is in the foreground or minimized.
+
+- 修复旧分组移动后连接分类无法选择的问题，完善 Blob、Windows 管道和架构图的分类保存，并保留串口原有归属。
+  Fixed connection categories becoming unavailable after moving legacy groups, improved category saving for Blob, Windows named pipes, and diagrams, and preserved serial connection categories.
+
+- 修复大字号下部分控件和文字裁切，以及 RDP 工作区关闭时可能发生的异常。
+  Fixed clipped controls and text at larger font sizes and a potential error when closing RDP workspaces.
+
+- 修复 Azure Bastion SSH 命令仅回显而未执行的问题。
+  Fixed commands being echoed without executing in Azure Bastion SSH sessions.
+
+- 修复 Azure Blob 空目录连接探测及切换目录后同级节点丢失的问题。
+  Fixed Azure Blob connection checks for empty folders and sibling folders disappearing after navigation.
+
 ## 2026-12-27 · 3.2.46
 
 更新周期 / Period：2026-12-20 — 2026-12-27
