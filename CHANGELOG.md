@@ -1,5 +1,34 @@
 # XTermPro 更新日志
 
+## 2026-12-28 · 3.2.48
+
+更新范围 / Period：2026-12-27 19:56 — 2026-12-28 00:09（UTC+8）
+
+### 新增功能 / New Features
+
+- **本地终端快捷入口**：账号区域旁新增终端启动按钮；Windows 可选择原生终端或 BusyBox。
+  **Quick local terminal access**: A new launcher beside the account control opens local terminals, with native and BusyBox options on Windows.
+
+- **SSH 智能建议增强**：支持命令、当前目录路径和参数建议，展示本地化命令说明及文件类型图标。
+  **Enhanced SSH suggestions**: Get command, current-directory path, and option suggestions, with localized command descriptions and file-type icons.
+
+- **建议键盘操作**：支持方向键选择 SSH 建议，按 Tab 补全当前候选。
+  **Keyboard navigation for suggestions**: Select SSH suggestions with the arrow keys and press Tab to complete the highlighted candidate.
+
+- **本地命令建议设置**：本地终端属性新增命令建议开关；本地 zsh 可读取已安装 Docker、Podman 的参数补全信息。
+  **Local command suggestion settings**: Local terminal properties now include a suggestion toggle. Local zsh terminals can use installed Docker and Podman option completions.
+
+### 体验优化 / Improvements
+
+- **工作台菜单重新整理**：视图、配置管理和工具菜单采用可折叠功能分组，新增语义图标，统一菜单文字、状态与快捷键对齐。
+  **Reorganized workbench menus**: View, Configuration Management, and Tools now use collapsible functional groups, semantic icons, and consistent alignment of labels, states, and shortcuts.
+
+- **深色菜单更一致**：统一菜单悬停、选中、禁用及键盘焦点样式，改善二级导航和焦点恢复体验。
+  **Consistent dark menus**: Unified hover, selection, disabled, and keyboard-focus styling, with improved submenu navigation and focus restoration.
+
+- **SSH 建议响应更快**：减少缓存建议的显示延迟，异步刷新时保留当前选择，目录变化后及时更新路径候选。
+  **Faster SSH suggestions**: Reduced cached suggestion latency, preserved selection during asynchronous refreshes, and refreshed path candidates when the directory changes.
+
 ## 2026-12-27 · 3.2.47
 
 更新周期 / Period：2026-12-20 — 2026-12-27
