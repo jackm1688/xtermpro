@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XTermPro 调用者接入手册 · Caller Integration Guide</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#193433;font:16px/1.75 system-ui,sans-serif}header{padding:38px max(5vw,18px);background:#123f40;color:white}header a{color:#b6f4e3}h1{margin:.3em 0;font-size:clamp(28px,4vw,44px);line-height:1.2}header p{max-width:58em}main{display:grid;grid-template-columns:195px minmax(0,1fr);gap:28px;max-width:1120px;margin:30px auto;padding:0 18px}aside{position:sticky;top:18px;align-self:start}aside a{display:block;margin:6px 0}a{color:#086c60}section{background:white;border:1px solid #d9e5e0;border-radius:8px;padding:20px 26px;margin-bottom:16px}h2{color:#155550;font-size:23px;margin:0 0 10px}h3{font-size:17px;margin:20px 0 6px}p{margin:8px 0}table{border-collapse:collapse;width:100%;font-size:.94em}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #dce7e3;overflow-wrap:anywhere}th{background:#edf6f2}pre{background:#152e31;color:#f5faf9;padding:15px;border-radius:5px;overflow:auto}code{font: .91em/1.55 ui-monospace,monospace}footer{text-align:center;margin:20px;color:#435d5a}@media(max-width:740px){main{display:block}aside{position:static;margin-bottom:18px}section{padding:15px}td,th{padding:5px}}@media print{body{background:white;font-size:10pt}main{display:block;margin:0;padding:0}aside,header nav{display:none}header{background:white;color:black;padding:0}section{border:0;padding:0}pre{white-space:pre-wrap;color:black;background:#eee}tr,pre{break-inside:avoid}h2,h3{break-after:avoid}} article{min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:9px 0;border-bottom:1px solid #edf1ef}.pair [lang=en]{color:#43565b}.pair div{overflow-wrap:anywhere}aside small,h2 small{display:block;font-size:.78em;font-weight:normal}header small{display:block} @media(max-width:850px){.pair{display:block}.pair [lang=en]{margin-top:5px}} @media print{pre{overflow:visible;break-inside:auto}.pair{break-inside:avoid}}
+html[lang="zh-CN"] body [lang="en"],html[lang="en"] body [lang="zh-CN"]{display:none}
+.pair{display:block}.pair [lang=en]{color:inherit;margin:0}
+header{display:flow-root}.language-toggle{float:right;margin:0 0 10px 12px;padding:7px 15px;border:1px solid #b6f4e3;border-radius:6px;background:transparent;color:white;font:inherit;cursor:pointer}
+.language-toggle:hover,.language-toggle:focus-visible{background:#1b5e58}.language-toggle:focus-visible{outline:2px solid white;outline-offset:2px}
+@media print{.language-toggle{display:none}}
+</style></head><body><header><button type="button" class="language-toggle" id="language-toggle" lang="mul" aria-label="Switch to English">English</button><h1><span lang="zh-CN">XTermPro 调用者接入手册</span><span lang="en">XTermPro Caller Integration Guide</span></h1><p><span lang="zh-CN">网页与业务后台接入 SSH</span><span lang="en">SSH integration for web pages and application backends</span></p></header><main><aside><nav aria-label="目录 / Contents"><a href="#choose"><span lang="zh-CN">选择调用方式</span><span lang="en">Choose a launch method</span></a><a href="#direct"><span lang="zh-CN">网页直接调用</span><span lang="en">Open XTermPro from a web page</span></a><a href="#setup"><span lang="zh-CN">配置票据服务与设备</span><span lang="en">Configure the broker and device</span></a><a href="#issue"><span lang="zh-CN">从业务后台签发</span><span lang="en">Issue a ticket from your backend</span></a><a href="#verify"><span lang="zh-CN">验收与错误处理</span><span lang="en">Verify the integration and handle failures</span></a></nav></aside><article><section id="choose"><h2><span lang="zh-CN">选择调用方式</span><span lang="en">Choose a launch method</span></h2><div class="pair"><div lang="zh-CN">用户电脑需安装包含浏览器启动功能的 XTermPro。网页只需指定目标时，直接使用专用链接；用户在本机选择认证。若业务后台保管 SSH 密码，使用设备绑定票据，还需部署服务、登记发布者和设备。</div><div lang="en">Install a build of XTermPro with browser launch support on the user’s device. Use a direct link when the user authenticates locally. If your backend holds the SSH password, deploy the ticket broker and register the publisher and device.</div></div><div class="pair"><div lang="zh-CN">要遵循操作系统的默认 SSH 应用，使用 <code>ssh://ops@server.example.com:2222</code>。要在网页上提供“用 XTermPro 打开”按钮，使用下面的专用链接。</div><div lang="en">Use <code>ssh://ops@server.example.com:2222</code> for the operating system’s default SSH handler. Use the dedicated link below for an “Open in XTermPro” button.</div></div></section><section id="direct"><h2><span lang="zh-CN">网页直接调用</span><span lang="en">Open XTermPro from a web page</span></h2><div class="pair"><div lang="zh-CN">将以下内容保存为 connect.html，替换目标地址、端口和账号，用浏览器打开并点击链接。预期出现预填目标的连接表单。动态生成链接时用 URLSearchParams 编码各参数。</div><div lang="en">Save this as connect.html, replace the host, port and account, open the file in a browser and click the link. XTermPro should display a prefilled connection form. Use URLSearchParams to encode dynamic values.</div></div><pre><code>&lt;!doctype html&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;a id=&quot;ssh&quot;&gt;用 XTermPro 连接 / Connect with XTermPro&lt;/a&gt;
+&lt;script&gt;
+  const url = new URL(&quot;xtermpro://ssh/connect&quot;);
+  url.searchParams.set(&quot;host&quot;, &quot;server.example.com&quot;);
+  url.searchParams.set(&quot;port&quot;, &quot;2222&quot;);
+  url.searchParams.set(&quot;user&quot;, &quot;ops&quot;);
+  url.searchParams.set(&quot;auth&quot;, &quot;default&quot;);
+  document.getElementById(&quot;ssh&quot;).href = url.href;
+&lt;/script&gt;</code></pre><div class="pair"><div lang="zh-CN"><code>host</code> 必填，支持主机名或 IP。<code>port</code> 可省略，默认 22，范围 1–65535。<code>user</code> 和 <code>auth</code> 可省略。避免空值、重复字段和未知参数，链接最大 2048 字节。</div><div lang="en">Only <code>host</code> is required. Use a hostname or IP address. The optional <code>port</code> defaults to 22 and accepts 1–65535. Omit unused <code>user</code> and <code>auth</code> parameters. Empty, duplicate or unknown fields are rejected. Maximum encoded link length is 2048 bytes.</div></div><div class="pair"><div lang="zh-CN"><code>default</code> · 默认方式，连接时提示输入密码。</div><div lang="en"><code>default</code> · Prompt for the password at connection time (default).</div></div><div class="pair"><div lang="zh-CN"><code>password</code> · 显示本机密码输入框；链接中不携带密码。</div><div lang="en"><code>password</code> · Show a local password field. The link carries no password.</div></div><div class="pair"><div lang="zh-CN"><code>credential</code> · 用户选择已保存的本机凭证，实际账号由该凭证决定。</div><div lang="en"><code>credential</code> · Let the user select a saved local credential. Its account is used for login.</div></div><div class="pair"><div lang="zh-CN"><code>secretKey</code> · 用户选择已登记的本机 SSH 私钥。</div><div lang="en"><code>secretKey</code> · Let the user select a registered local SSH private key.</div></div></section><section id="setup"><h2><span lang="zh-CN">配置票据服务与设备</span><span lang="en">Configure the broker and device</span></h2><div class="pair"><div lang="zh-CN">仅后台交付密码时需要本节。由部署方通过自己的 PKI 准备三套证书及私钥：票据服务端、网页后台发布者、用户设备。服务端证书 SAN 应匹配访问域名。发布者和设备证书须能通过服务配置的客户端 CA 验证。</div><div lang="en">This section applies to backend-supplied passwords. Provision three separate identities through your PKI: the broker server, the backend publisher and the user’s device. The broker certificate SAN must match its endpoint. The broker must trust the CA that issued the publisher and device certificates.</div></div><div class="pair"><div lang="zh-CN">在可信环境计算发布者与设备证书的 DER SHA-256 小写十六进制摘要，写入 broker.json。SSH 主机公钥指纹单独从目标服务器获取。</div><div lang="en">Compute the lowercase hexadecimal SHA-256 digest of each client certificate in DER format and put it in broker.json. Obtain the SSH host-key fingerprint separately from the trusted target server.</div></div><pre><code>openssl x509 -in publisher.crt -outform DER | openssl dgst -sha256
+openssl x509 -in device.crt -outform DER | openssl dgst -sha256
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code></pre><pre><code>{
+  &quot;Listen&quot;: &quot;127.0.0.1:8443&quot;,
+  &quot;Cert&quot;: &quot;/secure/broker.crt&quot;,
+  &quot;Key&quot;: &quot;/secure/broker.key&quot;,
+  &quot;CA&quot;: &quot;/secure/client-ca.crt&quot;,
+  &quot;Issuer&quot;: &quot;ops&quot;,
+  &quot;Publishers&quot;: [&quot;&lt;publisher-cert-sha256-hex&gt;&quot;],
+  &quot;Devices&quot;: {&quot;&lt;device-cert-sha256-hex&gt;&quot;: &quot;alice&quot;}
+}</code></pre><div class="pair"><div lang="zh-CN">在仓库根目录使用 Go 1.21+ 构建。示例绑定回环地址，适用于同机验证；跨机时将 Listen 改成后台与设备均可到达的接口，并配置匹配的域名和防火墙规则。</div><div lang="en">Build with Go 1.21+ from the repository root. The loopback listener is for same-machine testing. For remote devices, bind to a reachable interface and configure the matching DNS name and firewall rules.</div></div><pre><code>go build -o ssh-launch-broker ./tools/ssh-launch-broker
+./ssh-launch-broker broker.json</code></pre><div class="pair"><div lang="zh-CN">在客户端用户的 XTermPro 应用私有数据目录（Qt AppDataLocation）创建 <code>ssh-launch/</code>。使用下列文件名。设备私钥采用可由客户端直接读取的 PEM RSA 或 EC 密钥；Unix 权限设为 0600，Windows 使用用户专属 ACL。</div><div lang="en">Create <code>ssh-launch/</code> in XTermPro’s per-user private data directory (Qt AppDataLocation). Use the filenames below. The device key must be a directly readable PEM RSA or EC key. Use mode 0600 on Unix and a user-specific ACL on Windows.</div></div><pre><code>ssh-launch/
+  ops.crt       # 设备证书链 / device certificate chain
+  ops.key       # 设备私钥 / device private key
+  ops.ca.crt    # 服务端 CA / broker server CA
+  ops.ini</code></pre><pre><code>[General]
+endpoint=https://broker.example.com:8443/v1/redeem</code></pre><div class="pair"><div lang="zh-CN">四个文件的前缀须与 Issuer 完全一致。别名为 1–32 个字符，以小写字母开头，后续可含小写字母、数字和连字符。</div><div lang="en">The four filename prefixes must match Issuer exactly. Use 1–32 characters, beginning with a lowercase letter and followed by lowercase letters, digits or hyphens.</div></div></section><section id="issue"><h2><span lang="zh-CN">从业务后台签发</span><span lang="en">Issue a ticket from your backend</span></h2><div class="pair"><div lang="zh-CN">网页后台先验证当前用户有权以指定账号访问目标资产，再从可信资产及设备记录取值。subject 是业务用户，device 必须登记给该用户，user 是远程 SSH 账号。发布者证书、私钥和 SSH 密码只在后台使用。</div><div lang="en">Authorize the signed-in user for the target asset and SSH account, then resolve the values from trusted asset and device records. subject identifies the application user, device must belong to that subject, and user identifies the remote SSH account. Keep the publisher identity and SSH password on the backend.</div></div><pre><code>POST /v1/issue
+Content-Type: application/json
+
+{
+  &quot;device&quot;: &quot;&lt;device-cert-sha256-hex&gt;&quot;,
+  &quot;subject&quot;: &quot;alice&quot;,
+  &quot;host&quot;: &quot;server.example.com&quot;,
+  &quot;port&quot;: 22,
+  &quot;user&quot;: &quot;ops&quot;,
+  &quot;password&quot;: &quot;&lt;from backend credential store&gt;&quot;,
+  &quot;algorithm&quot;: &quot;ssh-ed25519&quot;,
+  &quot;fingerprint&quot;: &quot;SHA256:&lt;43-character unpadded Base64 host-key digest&gt;&quot;
+}</code></pre><div class="pair"><div lang="zh-CN">以上字段均必填。端口为 JSON 整数。密码长度 1–4096 字节，不含 NUL。SSH 账号为 1–128 个字符（英文字母、数字或 <code>_.@+-</code>）。签发请求上限 16 KiB。下方是可独立保存为 issue.py 的 Python 3 调用示例，测试密码在终端无回显输入。</div><div lang="en">All fields are required. Send the port as a JSON integer. Passwords are 1–4096 bytes with no NUL. SSH usernames are 1–128 characters using letters, digits or <code>_.@+-</code>. The request body limit is 16 KiB. Save the standalone Python 3 example below as issue.py; it prompts for a test password without echo.</div></div><pre><code>#!/usr/bin/env python3
+# 作者：FanZhen Meng(Ivan)  mail: yzmeng1688@gmail.com
+# 代码功能：以已登记发布者身份申请 SSH 启动链接，密码从终端无回显读取。
+# 开发时间：2026-12-28
+# 更新时间：2026-12-28
+import argparse
+import getpass
+import http.client
+import json
+import ssl
+from urllib.parse import urlsplit
+
+
+def main():
+    &quot;&quot;&quot;使用专用 CA 与发布者证书发起签发，不跟随重定向或输出响应正文中的诊断。&quot;&quot;&quot;
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in (&quot;endpoint&quot;, &quot;ca&quot;, &quot;cert&quot;, &quot;key&quot;, &quot;device&quot;, &quot;subject&quot;, &quot;host&quot;, &quot;user&quot;,
+                &quot;algorithm&quot;, &quot;fingerprint&quot;):
+        parser.add_argument(&quot;--&quot; + key, required=True)
+    parser.add_argument(&quot;--port&quot;, type=int, default=22)
+    args = parser.parse_args()
+    endpoint = urlsplit(args.endpoint)
+    if (endpoint.scheme != &quot;https&quot; or not endpoint.hostname or endpoint.username
+            or endpoint.path != &quot;/v1/issue&quot; or endpoint.query or endpoint.fragment):
+        parser.error(&quot;Expected an HTTPS /v1/issue URL&quot;)
+    context = ssl.create_default_context(cafile=args.ca)
+    context.load_cert_chain(args.cert, args.key)
+    grant = {k: getattr(args, k) for k in
+             (&quot;device&quot;, &quot;subject&quot;, &quot;host&quot;, &quot;port&quot;, &quot;user&quot;, &quot;algorithm&quot;, &quot;fingerprint&quot;)}
+    grant[&quot;password&quot;] = getpass.getpass(&quot;SSH password: &quot;)
+    connection = http.client.HTTPSConnection(endpoint.hostname, endpoint.port, context=context, timeout=8)
+    try:
+        connection.request(&quot;POST&quot;, endpoint.path, json.dumps(grant).encode(), {&quot;Content-Type&quot;: &quot;application/json&quot;})
+        response = connection.getresponse()
+        if response.status != 200:
+            raise SystemExit(f&quot;Issue failed (HTTP {response.status})&quot;)
+        print(json.loads(response.read(4096))[&quot;url&quot;])
+    finally:
+        connection.close()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre><pre><code>python3 issue.py --endpoint https://broker.example.com:8443/v1/issue   --ca broker-ca.crt --cert publisher.crt --key publisher.key   --device &quot;$DEVICE_CERT_SHA256&quot; --subject alice   --host server.example.com --port 22 --user ops   --algorithm ssh-ed25519 --fingerprint &quot;$SSH_HOST_FINGERPRINT&quot;</code></pre><div class="pair"><div lang="zh-CN">先设置两个环境变量为上一步核实的指纹。在业务代码中从凭证存储取密码，并将成功响应的 url 原样赋给网页链接的 href，交给用户点击。签发服务与返回链接的业务接口都应禁用响应缓存，日志排除密码、请求体和完整票据。</div><div lang="en">Set the two environment variables to the verified fingerprints. In production, read the password from the credential store. Assign the successful response’s url unchanged to an anchor’s href and let the user click it. Disable response caching on the application endpoint returning the link as well as the broker endpoint. Keep passwords, request bodies and complete tickets out of logs.</div></div><pre><code>{&quot;url&quot;:&quot;xtermpro://ssh/launch?issuer=ops&amp;ticket=&lt;43-character-base64url-ticket&gt;&quot;}</code></pre></section><section id="verify"><h2><span lang="zh-CN">验收与错误处理</span><span lang="en">Verify the integration and handle failures</span></h2><div class="pair"><div lang="zh-CN">XTermPro 用设备证书向本机配置的 <code>POST /v1/redeem</code> 提交 <code>{"ticket":"…"}</code>。成功响应含 host、port、user、password、algorithm、fingerprint。前端只使用签发接口返回的启动链接。</div><div lang="en">XTermPro posts <code>{"ticket":"…"}</code> to the locally configured <code>POST /v1/redeem</code> endpoint using its device certificate. Success returns host, port, user, password, algorithm and fingerprint. The frontend only uses the launch link returned by the issuing endpoint.</div></div><div class="pair"><div lang="zh-CN">在登记设备上于 60 秒内点击链接，核对签发方、账号和地址，确认后应进入远程 Shell。再次打开同一票据应失败。用错误的 SSH 主机指纹签发时，应在提交密码前失败。取消或断线后重新签发。</div><div lang="en">Open the link on the registered device within 60 seconds. Review the issuer, account and target, then confirm and verify that a remote shell opens. Reusing the ticket must fail. A wrong SSH host-key fingerprint must fail before password authentication. Obtain a new ticket after cancellation or disconnection.</div></div><div class="pair"><div lang="zh-CN">TLS 握手失败：核对服务域名、两端 CA、客户端证书和私钥。</div><div lang="en">TLS handshake failure: check the broker hostname, both trust roots, client certificate and key.</div></div><div class="pair"><div lang="zh-CN">HTTP 400：检查 JSON、必填字段和设备与 subject 的绑定。403：检查角色、设备、有效期或是否已兑换。</div><div lang="en">HTTP 400: check the JSON, required fields and device-to-subject binding. HTTP 403: check role, device identity, expiry and prior redemption.</div></div><div class="pair"><div lang="zh-CN">HTTP 503：未清理票据已达 4096 条。票据存在单进程内存中，签发和兑换须到达同一实例。撤销设备或发布者时删除登记并重启；已建立的 SSH 会话另行关闭。</div><div lang="en">HTTP 503: the 4096-entry limit has been reached. Issuance and redemption must reach the same process. Remove a device or publisher registration and restart to revoke it. Close established SSH sessions separately.</div></div><div class="pair"><div lang="zh-CN">验证范围：macOS 已验证默认密码登录（首次超时后重连成功）、四种表单预选及票据真实 SSH 登录。password 表单、已保存凭证与私钥尚未逐项完成独立登录验收；Windows、Linux、HarmonyOS 的票据端到端验收待完成。</div><div lang="en">Verified on macOS: default password login after a retry, all four form selections, and a real ticket-based SSH login. Separate end-to-end login tests for the password field, saved credential and private key remain open, as do ticket-flow tests on Windows, Linux and HarmonyOS.</div></div></section></article></main><footer><span lang="zh-CN">实现基线</span><span lang="en">Implementation baseline</span> · 1f42ac123</footer><script>
+const toggle = document.getElementById('language-toggle');
+const preferenceKey = 'xtermpro.caller-guide.language';
+function showLanguage(language) {
+  const english = language === 'en';
+  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  document.title = english ? 'XTermPro Caller Integration Guide' : 'XTermPro 调用者接入手册';
+  document.querySelector('aside nav').setAttribute('aria-label', english ? 'Contents' : '目录');
+  toggle.textContent = english ? '中文' : 'English';
+  toggle.setAttribute('aria-label', english ? '切换到中文' : 'Switch to English');
+}
+let initialLanguage = 'zh-CN';
+try { initialLanguage = localStorage.getItem(preferenceKey) || initialLanguage; } catch {}
+showLanguage(initialLanguage);
+toggle.addEventListener('click', () => {
+  showLanguage(document.documentElement.lang === 'en' ? 'zh-CN' : 'en');
+  try { localStorage.setItem(preferenceKey, document.documentElement.lang); } catch {}
+});
+</script></body></html>

@@ -1,5 +1,51 @@
 # XTermPro 更新日志
 
+## 2026-12-28 · 3.2.49
+
+更新范围 / Period：2026-12-28 00:09 — 13:08（UTC+8）
+
+### 新增功能 / New Features
+
+- **浏览器唤起 SSH**：支持通过标准 SSH 链接及 XTermPro 专用链接打开工作台，进入连接确认与认证流程。
+  **Open SSH from the browser**: Launch the workbench through standard SSH links or XTermPro-specific links, then review and authenticate the connection.
+
+- **设备绑定的临时授权**：浏览器 SSH 集成支持一次性密码授权票据，认证前校验主机指纹，重连时需重新授权。
+  **Device-bound temporary authorization**: Browser SSH integration supports single-use password grants, verifies the host fingerprint before authentication, and requires a fresh grant for reconnection.
+
+- **架构图排版增强**：新增纵向排列及连线自动整理，支持对齐、分布和尺寸调整，排版操作可撤销。
+  **Enhanced diagram arrangement**: Added vertical arrangement and automatic connector routing, with undoable alignment, distribution, and sizing actions.
+
+- **图标独立配色**：服务与容器图标支持按实例设置颜色，保存后可恢复。
+  **Per-instance icon colors**: Customize individual service and container icon colors and retain them when reopening diagrams.
+
+- **双语接入指南**：新增可离线阅读、切换中英文的浏览器 SSH 操作与开发接入指南。
+  **Bilingual integration guides**: Added offline browser SSH operation and developer integration guides with Chinese and English language switching.
+
+### 体验优化 / Improvements
+
+- **架构图更易阅读**：优化深色画布网格、组件名称对比度及窄侧栏布局，减少文字与连线重叠。
+  **Clearer diagrams**: Refined dark canvas grids, component label contrast, and narrow sidebar layouts, while reducing label and connector overlap.
+
+- **排版更合理**：对齐与分布时避免拥挤对象堆叠，改善不同尺寸图标的连接端口对齐。
+  **Better object arrangement**: Alignment and distribution avoid stacking crowded objects, with improved connection-port alignment across differently sized icons.
+
+- **会话滚动更平稳**：按住滚动条轨道时逐步滚动，减少整页跳动；目录展开与折叠统一通过树箭头操作。
+  **Smoother session navigation**: Holding the scrollbar track scrolls gradually instead of jumping by a full page. Folder expansion and collapse now use the tree arrows.
+
+### 问题修复 / Fixes
+
+- 修复架构图关闭时未保存内容保护不足的问题，新增关闭前恢复快照，并正确处理取消关闭。
+  Improved protection for unsaved diagrams with a recovery snapshot before closing and correct handling of cancellation.
+
+- 修复图元无法置于连线上方，以及排列子菜单位置异常的问题。
+  Fixed diagram objects not stacking above connectors and incorrect placement of the Arrange submenu.
+
+- 修复架构图工具栏下拉箭头与文字拥挤、演示和导出按钮文字未对齐的问题。
+  Fixed crowded dropdown indicators and misaligned Presentation and Export labels in the diagram toolbar.
+
+- 修复紧凑 SSH 配置窗口中代理操作与编码选择器重叠的问题。
+  Fixed the proxy action overlapping the encoding selector in compact SSH settings.
+
 ## 2026-12-28 · 3.2.48
 
 更新范围 / Period：2026-12-27 19:56 — 2026-12-28 00:09（UTC+8）
