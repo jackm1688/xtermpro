@@ -1,5 +1,60 @@
 # XTermPro 更新日志
 
+## 2026-12-31 · 3.2.50
+
+更新周期 / Period：2026-12-28 — 2026-12-31
+
+### 新增功能 / New Features
+
+- **XTermPro AI Agent CLI**：新增独立命令行与桌面工作区，支持自然语言问答、任务规划、工具执行及结果核验。
+  **XTermPro AI Agent CLI**: A new standalone CLI and desktop workspace for natural-language questions, task planning, tool execution, and outcome review.
+
+- **多会话与灵活布局**：支持独立标签、悬浮窗口和四向分栏，各会话独立保存工作目录、草稿、模型选择与运行状态。
+  **Multiple sessions and flexible layouts**: Use tabs, floating windows, and split layouts, with separate working directories, drafts, model selections, and run states.
+
+- **模型与附件输入**：支持多厂商模型配置、会话级模型切换，以及文件、截图和剪贴板附件输入。
+  **Models and attachments**: Configure multiple AI providers, switch models per session, and submit files, screenshots, and clipboard attachments.
+
+- **SSH 与工作台操作**：支持绑定多个 SSH 会话，按授权执行远程命令、传输 SFTP 文件，以及管理笔记和可编辑架构图。
+  **SSH and workbench operations**: Bind multiple SSH sessions and perform authorized remote commands, SFTP transfers, note management, and editable diagram operations.
+
+- **项目编程与恢复**：支持预览文件修改、审批写入、运行项目检查，并通过检查点恢复或撤销变更。
+  **Project coding and recovery**: Preview edits, approve writes, run project checks, and recover or undo changes through checkpoints.
+
+- **技能、MCP 与记忆**：支持导入工作区技能、发现本机 MCP 工具，以及加密会话恢复、项目记忆和可选离线语义记忆插件。
+  **Skills, MCP, and memory**: Import workspace skills, discover local MCP tools, and use encrypted session recovery, project memory, and an optional offline semantic memory plugin.
+
+- **运行监控与双语手册**：新增模型请求、耗时、错误及 Token 用量大盘，提供中英文帮助和离线 HTML 手册。
+  **Monitoring and bilingual manuals**: New dashboards show model requests, latency, errors, and token usage, alongside Chinese and English help and offline HTML manuals.
+
+### 体验优化 / Improvements
+
+- 支持多行输入、逐级命令补全、历史浏览及分段着色，改善长输出阅读与输入焦点恢复。
+  Added multiline input, contextual command completion, history navigation, and colored output, with improved long-output reading and focus restoration.
+
+- 支持后台运行、单任务取消和重新授权后续跑，并显示执行步骤、审批及预算状态。
+  Added background runs, per-task cancellation, and resumption after renewed authorization, with visible execution steps, approvals, and budgets.
+
+- 新会话可恢复上次明确选择的模型配置；监控默认展示当天跨会话记录。
+  New sessions can restore the last explicitly selected model profile, and monitoring defaults to today’s records across sessions.
+
+### 问题修复 / Fixes
+
+- 修复 macOS 粘贴 PNG 附件时可能闪退的问题。
+  Fixed a potential crash when pasting PNG attachments on macOS.
+
+- 修复会话切换、历史查询和异步回执可能干扰输入草稿或附件归属的问题。
+  Fixed session switching, history queries, and asynchronous responses interfering with drafts or attachment ownership.
+
+- 修复长按 Enter 跳过确认、Ctrl+C 复制与中断混淆，以及带空格工作目录解析异常的问题。
+  Fixed held Enter keys skipping confirmations, confusion between copying and interruption with Ctrl+C, and parsing of working directories containing spaces.
+
+- 改善模型额度耗尽、HTTP 拒绝与短期限流的错误区分，减少无效重试。
+  Improved distinctions between exhausted model quotas, HTTP rejections, and temporary rate limits to reduce unnecessary retries.
+
+- 修复内嵌笔记首次滚动跨度过大的问题。
+  Fixed excessive initial scroll movement in embedded notes.
+
 ## 2026-12-28 · 3.2.49
 
 更新范围 / Period：2026-12-28 00:09 — 13:08（UTC+8）
