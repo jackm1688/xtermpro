@@ -1,5 +1,57 @@
 # XTermPro 更新日志
 
+## 2026-12-31 · 3.2.51
+
+更新范围 / Period：2026-12-31 02:24 — 14:32（UTC+8）
+
+### 新增功能 / New Features
+
+- **Agent 原生运维工具**：新增主机信息、性能、进程、磁盘、系统服务、日志统计及 TCP 健康检查，并支持授权范围内的 Docker、Kubernetes 和 Redis 状态查询。
+  **Native Agent operations tools**: Added host information, performance, process, disk, service, log statistics, and TCP health checks, plus authorized Docker, Kubernetes, and Redis status queries.
+
+- **配置备份与恢复**：支持授权 JSON 配置差异摘要、加密备份及审批后回滚，并通过预设健康检查核验业务状态。
+  **Configuration backup and recovery**: Compare authorized JSON configurations, create encrypted backups, perform approved rollbacks, and verify application readiness through predefined health checks.
+
+- **Agent 架构图编辑增强**：扩展组件发现、网格布局、标签、连线端点、页面及选区操作，支持批量修改属性。
+  **Enhanced Agent diagram editing**: Expanded component discovery, grid layouts, labels, connector endpoints, page and selection controls, and batch property updates.
+
+### 体验优化 / Improvements
+
+- **审批更直观**：SSH、笔记、架构图及 SFTP 操作统一使用预览、yes/no 确认和五分钟倒计时；多个审批请求按队列处理。
+  **Clearer approvals**: SSH, note, diagram, and SFTP actions share previews, yes/no confirmation, and a five-minute countdown, with concurrent requests queued.
+
+- **大日志分析更高效**：通过加密分块、索引分页和增量复用读取大型日志，减少重复内容进入模型上下文。
+  **More efficient large-log analysis**: Encrypted blocks, indexed paging, and incremental reuse reduce repeated log content in model context.
+
+- **任务上下文更稳定**：优化请求预算、上下文压缩和阶段规划，优先保留近期对话、用户更正及明确约束。
+  **More stable task context**: Improved request budgets, context compression, and phased planning prioritize recent dialogue, user corrections, and explicit constraints.
+
+- **自然语言运维更便捷**：优先使用当前已授权的运维工具，支持通过绑定 SSH 执行适用的远程检查。
+  **Easier natural-language operations**: The Agent prioritizes currently authorized operations tools and supports applicable remote checks through bound SSH sessions.
+
+- **长会话上下文优化**：加强用户修订与明确要求的保留，减少重复日志和证据占用上下文。
+  **Improved long-session context**: Better preservation of user corrections and explicit requirements, with less duplicate log and evidence content.
+
+- **架构图使用指南补全**：完善画布选择、文件修改、审批及 AI 候选操作的中英文说明。
+  **Expanded diagram guidance**: Added Chinese and English instructions for canvas selection, file edits, approvals, and AI candidate workflows.
+
+- **离线手册便携分发**：新增双语 HTML 手册 ZIP 包，解压后即可离线阅读，支持语言切换、搜索跳转、截图放大及流程图展示。
+  **Portable offline manuals**: Added a ZIP package for the bilingual HTML manual, with offline language switching, search navigation, image enlargement, and diagram rendering.
+
+### 问题修复 / Fixes
+
+- 修复架构图参数边界及纸张尺寸校验问题，改善批量属性修改、图标配色和图片粘贴样式保留。
+  Fixed diagram parameter bounds and paper-size validation, with improvements to batch property edits, icon colors, and pasted image styles.
+
+- 修复 Linux 离屏环境下部分 SVG 文字渲染问题。
+  Fixed SVG text rendering issues in Linux offscreen environments.
+
+- 修复定向帮助被误识别为任务执行，以及技能标识和任务目标未完整保留的问题。
+  Fixed targeted help being mistaken for task execution and incomplete preservation of skill identifiers and task targets.
+
+- 改善短问答与日志分析中的上下文保留，减少重复汇总及无效核验循环。
+  Improved context retention in short exchanges and log analysis, reducing redundant summaries and unnecessary verification loops.
+
 ## 2026-12-31 · 3.2.50
 
 更新周期 / Period：2026-12-28 — 2026-12-31
