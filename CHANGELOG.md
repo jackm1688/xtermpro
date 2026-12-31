@@ -2,55 +2,61 @@
 
 ## 2026-12-31 · 3.2.51
 
-更新范围 / Period：2026-12-31 02:24 — 14:32（UTC+8）
+更新范围 / Period：2026-12-31 02:24 — 19:47（UTC+8）
 
 ### 新增功能 / New Features
 
-- **Agent 原生运维工具**：新增主机信息、性能、进程、磁盘、系统服务、日志统计及 TCP 健康检查，并支持授权范围内的 Docker、Kubernetes 和 Redis 状态查询。
-  **Native Agent operations tools**: Added host information, performance, process, disk, service, log statistics, and TCP health checks, plus authorized Docker, Kubernetes, and Redis status queries.
+- **Agent 原生运维工具**：支持主机信息、性能、进程、磁盘、系统服务、日志统计和健康检查，以及授权范围内的 Docker、Kubernetes、Redis 状态查询。
+  **Native Agent operations tools**: Query host information, performance, processes, disks, services, logs, and health checks, plus authorized Docker, Kubernetes, and Redis status.
 
-- **配置备份与恢复**：支持授权 JSON 配置差异摘要、加密备份及审批后回滚，并通过预设健康检查核验业务状态。
-  **Configuration backup and recovery**: Compare authorized JSON configurations, create encrypted backups, perform approved rollbacks, and verify application readiness through predefined health checks.
+- **配置备份与恢复**：支持 JSON 配置差异摘要、加密备份及审批后回滚，并核验业务就绪状态。
+  **Configuration backup and recovery**: Compare JSON configurations, create encrypted backups, perform approved rollbacks, and verify application readiness.
 
-- **Agent 架构图编辑增强**：扩展组件发现、网格布局、标签、连线端点、页面及选区操作，支持批量修改属性。
-  **Enhanced Agent diagram editing**: Expanded component discovery, grid layouts, labels, connector endpoints, page and selection controls, and batch property updates.
+- **架构图编辑增强**：扩展组件发现、网格布局、标签、连线端点、页面与选区操作，支持批量修改属性。
+  **Enhanced diagram editing**: Expanded component discovery, grid layouts, labels, connector endpoints, page and selection controls, and batch property updates.
+
+- **模型查询与比较**：可查看当前会话模型配置，并从厂商目录比较近期模型的能力、价格及时间信息；未知信息明确标注。
+  **Model lookup and comparison**: Inspect the current session profile and compare recent provider models by capabilities, pricing, and available date metadata, with unknown values clearly identified.
+
+- **扩展安装与验证**：支持分步配置 MCP 服务、安装 GitHub 技能，并核验安装结果。
+  **Extension installation and verification**: Configure MCP services and install GitHub skills through step-by-step workflows with installation verification.
 
 ### 体验优化 / Improvements
 
-- **审批更直观**：SSH、笔记、架构图及 SFTP 操作统一使用预览、yes/no 确认和五分钟倒计时；多个审批请求按队列处理。
-  **Clearer approvals**: SSH, note, diagram, and SFTP actions share previews, yes/no confirmation, and a five-minute countdown, with concurrent requests queued.
+- **审批更连贯**：同一任务内的常规操作可复用一次确认；自动模式按当前策略执行，仍可明确要求逐步审核，高风险操作保留独立审批。
+  **More streamlined approvals**: Routine actions within one task can share a confirmation. Automatic mode follows the active policy, explicit step-by-step review remains available, and high-risk actions require separate approval.
 
-- **大日志分析更高效**：通过加密分块、索引分页和增量复用读取大型日志，减少重复内容进入模型上下文。
-  **More efficient large-log analysis**: Encrypted blocks, indexed paging, and incremental reuse reduce repeated log content in model context.
+- **长任务持续执行**：取消默认模型请求次数上限，保留显式设置的限制和截止时间；中断任务可从检查点继续。
+  **Long-running task continuity**: Removed the default model request-count ceiling while preserving explicit limits and deadlines. Interrupted tasks can resume from checkpoints.
 
-- **任务上下文更稳定**：优化请求预算、上下文压缩和阶段规划，优先保留近期对话、用户更正及明确约束。
-  **More stable task context**: Improved request budgets, context compression, and phased planning prioritize recent dialogue, user corrections, and explicit constraints.
+- **大日志与长会话优化**：采用加密分块、索引分页和增量复用，减少重复上下文，优先保留用户更正及明确要求。
+  **Large-log and long-session improvements**: Encrypted blocks, indexed paging, and incremental reuse reduce duplicate context while prioritizing user corrections and explicit requirements.
 
-- **自然语言运维更便捷**：优先使用当前已授权的运维工具，支持通过绑定 SSH 执行适用的远程检查。
-  **Easier natural-language operations**: The Agent prioritizes currently authorized operations tools and supports applicable remote checks through bound SSH sessions.
+- **多行输入更自然**：输入区域随内容展开，发送时保留实际换行，改善缩放后的历史导航。
+  **More natural multiline input**: The input area expands with content, preserves line breaks when sending, and handles history navigation better after scaling.
 
-- **长会话上下文优化**：加强用户修订与明确要求的保留，减少重复日志和证据占用上下文。
-  **Improved long-session context**: Better preservation of user corrections and explicit requirements, with less duplicate log and evidence content.
-
-- **架构图使用指南补全**：完善画布选择、文件修改、审批及 AI 候选操作的中英文说明。
-  **Expanded diagram guidance**: Added Chinese and English instructions for canvas selection, file edits, approvals, and AI candidate workflows.
-
-- **离线手册便携分发**：新增双语 HTML 手册 ZIP 包，解压后即可离线阅读，支持语言切换、搜索跳转、截图放大及流程图展示。
-  **Portable offline manuals**: Added a ZIP package for the bilingual HTML manual, with offline language switching, search navigation, image enlargement, and diagram rendering.
+- **离线双语手册**：完善架构图及 CLI 使用说明，提供便携 HTML ZIP 包，支持语言切换、搜索、截图放大和流程图展示。
+  **Offline bilingual manuals**: Expanded diagram and CLI guidance in a portable HTML ZIP package, with language switching, search, image enlargement, and diagram rendering.
 
 ### 问题修复 / Fixes
 
-- 修复架构图参数边界及纸张尺寸校验问题，改善批量属性修改、图标配色和图片粘贴样式保留。
-  Fixed diagram parameter bounds and paper-size validation, with improvements to batch property edits, icon colors, and pasted image styles.
+- 修复 DeepSeek Flash 粘贴图片的识别与路由问题；图片处理失败后可继续文字对话，并保留可恢复草稿。
+  Fixed image recognition and routing when pasting into DeepSeek Flash. Text chat remains usable after image-processing failures, with recoverable drafts retained.
 
-- 修复 Linux 离屏环境下部分 SVG 文字渲染问题。
-  Fixed SVG text rendering issues in Linux offscreen environments.
+- 修复命令历史丢失参数、格式或错误输入的问题；被拒绝的命令不再自动回填输入框，敏感内容继续脱敏并排除在历史之外。
+  Fixed command history losing arguments, formats, or mistyped input. Rejected commands no longer repopulate the editor, while sensitive content remains masked and excluded from history.
 
-- 修复定向帮助被误识别为任务执行，以及技能标识和任务目标未完整保留的问题。
-  Fixed targeted help being mistaken for task execution and incomplete preservation of skill identifiers and task targets.
+- 修复大型 MCP 工具目录验证失败的问题，并完善安装未启用时的原因与恢复提示。
+  Fixed verification failures for large MCP tool catalogs and improved explanations and recovery guidance for installations that remain disabled.
 
-- 改善短问答与日志分析中的上下文保留，减少重复汇总及无效核验循环。
-  Improved context retention in short exchanges and log analysis, reducing redundant summaries and unnecessary verification loops.
+- 修复插件重复下载和安装确认窗口被遮挡的问题。
+  Fixed overlapping plugin downloads and obscured installation confirmation dialogs.
+
+- 修复架构图参数与纸张尺寸校验、图片粘贴样式保留及 Linux 离屏 SVG 文字渲染问题。
+  Fixed diagram parameter and paper-size validation, preservation of pasted image styles, and SVG text rendering in Linux offscreen environments.
+
+- 修复定向帮助被误识别为任务执行的问题，减少重复汇总及无效核验循环。
+  Fixed targeted help being mistaken for task execution and reduced redundant summaries and unnecessary verification loops.
 
 ## 2026-12-31 · 3.2.50
 
